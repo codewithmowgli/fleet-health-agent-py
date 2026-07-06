@@ -1,0 +1,120 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Fleet Health Triage Tools",
+    "description": "Tools used by the Fleet Health Triage Agent to look up vehicle, warranty, and service data",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/lookup_vehicle": {
+      "get": {
+        "summary": "Look up vehicle information from the fleet registry",
+        "description": "Returns vehicle details including model, year, VIN, owner, and region for a given vehicle ID",
+        "operationId": "lookup_vehicle",
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "query",
+            "description": "The vehicle identifier (e.g. LUC-001)",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Vehicle information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "found":     { "type": "boolean" },
+                    "vehicleId": { "type": "string" },
+                    "model":     { "type": "string" },
+                    "year":      { "type": "integer" },
+                    "vin":       { "type": "string" },
+                    "owner":     { "type": "string" },
+                    "region":    { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/check_warranty": {
+      "get": {
+        "summary": "Check warranty status for a vehicle",
+        "description": "Returns whether the vehicle is under warranty, the expiry date, and remaining months",
+        "operationId": "check_warranty",
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "query",
+            "description": "The vehicle identifier (e.g. LUC-001)",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Warranty information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "found":           { "type": "boolean" },
+                    "vehicleId":       { "type": "string" },
+                    "underWarranty":   { "type": "boolean" },
+                    "warrantyExpiry":  { "type": "string" },
+                    "warrantyType":    { "type": "string" },
+                    "remainingMonths": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/get_service_history": {
+      "get": {
+        "summary": "Retrieve service history for a vehicle",
+        "description": "Returns total services, last service date, recurring issues, and recent fault codes",
+        "operationId": "get_service_history",
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "query",
+            "description": "The vehicle identifier (e.g. LUC-001)",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Service history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "found":                 { "type": "boolean" },
+                    "vehicleId":             { "type": "string" },
+                    "totalServices":         { "type": "integer" },
+                    "lastServiceDate":       { "type": "string" },
+                    "recurringIssues":       { "type": "array", "items": { "type": "string" } },
+                    "recentFaultCodes":      { "type": "array", "items": { "type": "string" } },
+                    "mileageAtLastService":  { "type": "integer" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
